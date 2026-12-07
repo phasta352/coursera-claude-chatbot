@@ -1,0 +1,43 @@
+Sample transcript: Build a Support Chatbot Conversation
+=======================================================
+
+This is sample output from a completed script. Claude's wording will differ
+from run to run. What should match is the shape of the output:
+
+- Each reply follows the Cairnway Support persona and names the order number
+  whenever it discusses the order.
+- Each reply prints a stop_reason of stop_sequence and a stop_sequence of [[END]].
+- The text [[END]] never appears in a reply.
+- Turn 3 names order CW-20417, which shows that the history carried the first turn.
+- The history holds six messages at the end.
+
+All details are synthetic. Cairnway Outfitters and order CW-20417 are fictional.
+
+-------------------------------------------------------
+
+Customer: Hi, my order number is CW-20417. Has my tent shipped yet?
+Cairnway Support: Yes, order CW-20417, your two-person tent, has shipped. It should arrive in 3 to 5 business days.
+  stop_reason: stop_sequence | stop_sequence: [[END]]
+  end marker in reply text: False
+
+Customer: Great, thanks. I'm moving next week. Can you send it to my new address instead?
+Cairnway Support: I'm sorry, but because order CW-20417 has already shipped, Cairnway can't change its delivery address. You can ask the carrier to redirect it by using the tracking link in your shipping email.
+  stop_reason: stop_sequence | stop_sequence: [[END]]
+  end marker in reply text: False
+
+Customer: Sorry, I've lost track. Which order were we just talking about?
+Cairnway Support: No problem! We were talking about order CW-20417, your two-person tent, which has shipped.
+  stop_reason: stop_sequence | stop_sequence: [[END]]
+  end marker in reply text: False
+
+Messages in history: 6
+
+-------------------------------------------------------
+
+For comparison: the starter script, before you complete the tasks
+
+Without one shared history, each call sends only the newest message, so the
+chatbot can't answer turn 3. Your starter output will look something like this:
+
+Customer: Sorry, I've lost track. Which order were we just talking about?
+Cairnway Support: I'm sorry, I don't have the details of your order. Could you share your order number?
