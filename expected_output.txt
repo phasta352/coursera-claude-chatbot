@@ -1,0 +1,24 @@
+Expected output: Add a Payment Verification Tool
+================================================
+
+When you've completed Tasks 1, 2, and 3, running
+python checkout_assistant_starter.py prints one JSON verdict per test order:
+
+{"order_id": "CW-30001", "payment_status": "paid", "decision": "approve"}
+{"order_id": "CW-30002", "payment_status": "pending", "decision": "hold"}
+{"order_id": "CW-39999", "payment_status": "unknown", "decision": "manual_review"}
+
+What each line shows:
+- CW-30001: The payment system reports "paid," so the order is approved.
+- CW-30002: The payment is still pending, so the order is put on hold.
+- CW-39999: The payment system has no record for this ID. Your run_tool()
+  returns an error result, so Claude can't confirm a status. It reports
+  "unknown" and sends the order for manual review instead of guessing.
+
+Check that:
+- Each line is valid JSON with exactly three keys: order_id, payment_status,
+  and decision.
+- No amount, card digits, or billing name appear anywhere in your output.
+- CW-39999 is handled without a crash or traceback.
+
+All orders and payment records are synthetic. Cairnway Outfitters is fictional.
